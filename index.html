@@ -62,6 +62,11 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .nav-links{ display:flex; gap:4px; padding:6px; border-radius:999px; background:rgba(17,12,12,.75); border:1px solid var(--line); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
 .nav-links a{ font-size:14px; padding:8px 18px; border-radius:999px; color:rgba(255,255,255,.75); transition:background .25s, color .25s; }
 .nav-links a:hover{ background:rgba(230,213,187,.1); color:#fff; }
+.social-nav{ display:flex; gap:8px; }
+.social-nav a{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:rgba(17,12,12,.75); border:1px solid var(--line);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); transition:background .25s, transform .25s var(--ease); }
+.social-nav a:hover{ background:var(--red); transform:translateY(-2px); }
+.social-nav svg{ width:19px; height:19px; }
 .nav .btn{ padding:6px 18px 6px 6px; font-size:14px; }
 .nav .btn .dot{ width:32px; height:32px; }
 
@@ -164,6 +169,7 @@ h2 em{ font-style:normal; color:var(--paper); font-weight:300; }
 .cta-box .hero-actions{ justify-content:center; position:relative; }
 footer{ padding:40px 0 max(36px, env(safe-area-inset-bottom)); }
 footer .wrap{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; color:var(--muted); font-size:13px; }
+.socials{ display:flex; gap:10px; }
 .socials a{ width:44px; height:44px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; transition:background .25s; }
 .socials a:hover{ background:var(--red); border-color:transparent; }
 .socials svg{ width:18px; height:18px; }
@@ -239,10 +245,10 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; g
       <a href="#how">طريقة الاستخدام</a>
       <a href="#follow">جديد قريباً</a>
     </nav>
-    <a class="btn btn-ghost intro" style="--d:.18" href="https://www.instagram.com/therahdesigner" target="_blank" rel="noopener" aria-label="انستغرام @therahdesigner">
-      <span class="t latin" style="font-stretch:100%">@therahdesigner</span>
-      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
-    </a>
+    <div class="social-nav intro" style="--d:.18">
+      <a href="https://t.me/rahmagraphicdesinger" target="_blank" rel="noopener" aria-label="قناة التلكرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
+      <a href="https://www.instagram.com/therahdesigner" target="_blank" rel="noopener" aria-label="انستغرام @therahdesigner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </div>
   </div>
 </header>
 
@@ -317,15 +323,15 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; g
     <div class="cta-box rv">
       <span class="label">( قوالب جديدة قريباً )</span>
       <h2>عجبك القالب؟<br><em>تابعني للمزيد.</em></h2>
-      <p>أنزّل قوالب رقمية جديدة باستمرار. تابع الحساب على انستغرام حتى يوصلك كل جديد أول بأول.</p>
+      <p>أنزّل قوالب رقمية جديدة باستمرار. تابعني على انستغرام واشترك بقناة التلكرام حتى يوصلك كل قالب جديد أول بأول.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://www.instagram.com/therahdesigner" target="_blank" rel="noopener">
           تابعني على انستغرام
           <span class="dot arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M8 7h9v9"/></svg></span>
         </a>
-        <a class="btn btn-ghost" href="#templates">
-          ارجع للقوالب
-          <span class="dot arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M8 7h9v9"/></svg></span>
+        <a class="btn btn-ghost" href="https://t.me/rahmagraphicdesinger" target="_blank" rel="noopener">
+          قناتي على التلكرام
+          <span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></span>
         </a>
       </div>
     </div>
@@ -338,9 +344,8 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; g
     <a href="#top" class="brand"><span class="brand-mark">R</span><span class="latin">RAH</span></a>
     <span>© <span id="yr"></span> RAH Designer — القوالب للاستخدام الشخصي</span>
     <div class="socials">
-      <a href="https://www.instagram.com/therahdesigner" target="_blank" rel="noopener" aria-label="انستغرام">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-      </a>
+      <a href="https://t.me/rahmagraphicdesinger" target="_blank" rel="noopener" aria-label="قناة التلكرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
+      <a href="https://www.instagram.com/therahdesigner" target="_blank" rel="noopener" aria-label="انستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     </div>
   </div>
 </footer>
