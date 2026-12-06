@@ -151,6 +151,15 @@ h2 em{ font-style:normal; color:var(--paper); font-weight:300; }
 .dl small{ font-size:12px; opacity:.75; font-weight:400; margin-inline-start:auto; }
 .dl.done{ background:#1f3a26; }
 .body .space{ height:4px; }
+.howto{ border:1px solid var(--line); border-radius:18px; background:rgba(230,213,187,.04); }
+.howto summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; font-size:14px; font-weight:500; color:var(--paper); min-height:44px; }
+.howto summary::-webkit-details-marker{ display:none; }
+.howto .pm{ width:26px; height:26px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:15px; transition:transform .3s var(--ease), background .3s; }
+.howto[open] .pm{ transform:rotate(45deg); background:var(--red); border-color:transparent; }
+.howto ol{ margin:0; padding:0 16px 16px; padding-inline-start:34px; display:flex; flex-direction:column; gap:10px; }
+.howto li{ font-size:13.5px; line-height:1.7; color:var(--muted); }
+.howto li::marker{ color:var(--paper); font-family:"Archivo"; font-weight:600; }
+.howto li b{ color:var(--ink); font-weight:500; }
 
 /* how */
 .how{ background:var(--red-deep); padding-top:0; }
@@ -263,7 +272,7 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; g
         <span class="line"><span style="--d:.35">قوالب رقمية</span></span>
         <span class="line"><span style="--d:.47">بتصميم <em>RAH.</em></span></span>
       </h1>
-      <p class="sub intro" style="--d:.65">اختر القالب اللي يعجبك، اضغط «تحميل مجاني» ويوصلك الملف PDF مباشرة — اطبعه وقصّه، رزنامة لمكتبك أو دعوة لضيوفك.</p>
+      <p class="sub intro" style="--d:.65">اختر القالب اللي يعجبك: الرزنامات تتحمّل PDF بضغطة وحدة، والدعوات تنفتح على Canva وتعدّلها بأسمائكم — كله مجاناً.</p>
       <div class="hero-actions intro" style="--d:.78">
         <a class="btn btn-primary" href="#templates">
           تصفّح القوالب
@@ -312,7 +321,7 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; g
     </div>
     <div class="steps">
       <div class="step rv"><b class="latin">01</b><h4>اختر القالب</h4><p>تصفّح الصفحات واختر التصميم اللي يناسب ذوقك.</p></div>
-      <div class="step rv"><b class="latin">02</b><h4>حمّل مجاناً</h4><p>اضغط «تحميل مجاني» ويُحفظ ملف PDF على جهازك مباشرة.</p></div>
+      <div class="step rv"><b class="latin">02</b><h4>حمّل أو عدّل</h4><p>الرزنامات تتحمّل PDF مباشرة، والدعوات تنفتح على Canva حتى تكتب أسماءكم وتاريخكم.</p></div>
       <div class="step rv"><b class="latin">03</b><h4>اطبع بالحجم الفعلي</h4><p>اطبع بنسبة 100% على ورق سميك أو كوشيه للحصول على أفضل نتيجة.</p></div>
       <div class="step rv"><b class="latin">04</b><h4>قصّ واطوِ</h4><p>قصّ أشهر الرزنامة وثبّتها على ستاند، أو اطوِ الدعوة من خط المنتصف وقدّمها لضيوفك.</p></div>
     </div>
@@ -382,9 +391,9 @@ const COLLECTIONS = [
     title: "دعوات زفاف",
     items: [
       { name:"دعوة زفاف جواز سفر — زيتوني", desc:"دعوة قابلة للطي بتصميم جواز سفر، غلاف زيتوني برسمة كلاسيكية للعروسين، وصفحة بيانات مع صورتهما.",
-        file:"files/rah-wedding-invite-passport-green.pdf", size:"5 MB",   tags:["صفحتين","قابلة للطي","21×15 سم","PDF"], pages:["img/invite-green-mockup.jpg","img/invite-green-1.jpg","img/invite-green-2.jpg"] },
+        canva:"https://canva.link/3haf308zbv7pruy", tags:["صفحتين","قابلة للطي","21×15 سم","Canva"], pages:["img/invite-green-mockup.jpg","img/invite-green-1.jpg","img/invite-green-2.jpg"] },
       { name:"دعوة زفاف جواز سفر — زهري",  desc:"جواز سفر وردي بلمسات ذهبية وإطار ورود، مع صفحة دعوة أنيقة وصفحة بيانات للعروسين.",
-        file:"files/rah-wedding-invite-passport-pink.pdf",  size:"6.7 MB", tags:["صفحتين","قابلة للطي","21×15 سم","PDF"], pages:["img/invite-pink-mockup.jpg","img/invite-pink-1.jpg","img/invite-pink-2.jpg"] },
+        canva:"https://canva.link/ajf0qspppi4qx52", tags:["صفحتين","قابلة للطي","21×15 سم","Canva"], pages:["img/invite-pink-mockup.jpg","img/invite-pink-1.jpg","img/invite-pink-2.jpg"] },
     ]
   },
 ];
@@ -392,8 +401,23 @@ const COLLECTIONS = [
 const ICON_DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>`;
 const ICON_ZOOM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg>`;
 const fname = p => p.split("/").pop();
-const dlBtn = (t, extra="") => `<a class="dl" href="${t.file}" download="${fname(t.file)}" data-name="${t.name}" ${extra}>
-  <span class="dot">${ICON_DL}</span> تحميل مجاني <small class="latin" style="font-stretch:100%">PDF · ${t.size}</small></a>`;
+const ICON_EDIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>`;
+const dlBtn = (t, extra="") => t.canva
+  ? `<a class="dl" href="${t.canva}" target="_blank" rel="noopener" data-name="${t.name}" data-kind="canva" ${extra}>
+      <span class="dot">${ICON_EDIT}</span> عدّل القالب مجاناً <small class="latin" style="font-stretch:100%">Canva ↗</small></a>`
+  : `<a class="dl" href="${t.file}" download="${fname(t.file)}" data-name="${t.name}" ${extra}>
+      <span class="dot">${ICON_DL}</span> تحميل مجاني <small class="latin" style="font-stretch:100%">PDF · ${t.size}</small></a>`;
+
+/* تعليمات قوالب Canva — تظهر داخل بطاقة كل قالب Canva */
+const CANVA_STEPS = [
+  "اضغط زر «عدّل القالب مجاناً» — ينفتح القالب بتطبيق Canva إذا موجود عندك، أو بموقع Canva بالمتصفح.",
+  "سجّل دخول بحساب Canva (التسجيل مجاني)، واضغط <b>«استخدام القالب» Use template</b> حتى تاخذ نسختك الخاصة.",
+  "عدّل أسماء العروسين، التاريخ، الوقت، واسم القاعة بالضغط على أي نص. ولتغيير الصورة: اضغط عليها واختار <b>«استبدال» Replace</b> وحط صورتكم.",
+  "للطباعة: <b>مشاركة ← تنزيل ← PDF للطباعة</b> (PDF Print). وللإرسال بالواتساب: نزّلها بصيغة <b>PNG</b>.",
+  "اطبع الصفحتين على وجهي نفس الورقة (طباعة على الوجهين — قلب على الحافة القصيرة)، وجرّب أول نسخة على ورق عادي، بعدين اطوِ الدعوة من خط المنتصف.",
+];
+const howto = t => t.canva ? `<details class="howto"><summary>طريقة الاستخدام <span class="pm">+</span></summary>
+  <ol>${CANVA_STEPS.map(x => `<li>${x}</li>`).join("")}</ol></details>` : "";
 
 const all = [];
 let n = 0;
@@ -415,6 +439,7 @@ document.getElementById("collections").innerHTML = COLLECTIONS.map(c => `
         <p class="desc">${t.desc}</p>
         <div class="meta">${t.tags.map(x => `<span>${x}</span>`).join("")}</div>
         <div class="space"></div>
+        ${howto(t)}
         ${dlBtn(t)}
       </div>
     </article>`; }).join("")}</div>`).join("");
@@ -454,7 +479,7 @@ addEventListener("keydown", e => { if (!lb.classList.contains("open")) return;
 // download feedback
 const toast = document.getElementById("toast"); let tt;
 document.addEventListener("click", e => { const a = e.target.closest(".dl"); if (!a) return;
-  toast.textContent = `بدأ تحميل «${a.dataset.name}» ✓`; toast.classList.add("show");
+  toast.textContent = a.dataset.kind === "canva" ? `جاري فتح «${a.dataset.name}» على Canva…` : `بدأ تحميل «${a.dataset.name}» ✓`; toast.classList.add("show");
   clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 3200); });
 
 // entrance + reveal
