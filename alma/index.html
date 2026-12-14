@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Alma Beauty — الهوية الجديدة</title>
 <meta name="claude:search" content="Interactive before-and-after showcase of a beauty center's Instagram rebrand, in Arabic with pink brand colors. Visitors drag a comparison slider, flip cards, browse post designs and mockups, and tap color swatches that play notes. A portfolio case study page with sound effects.">
 <meta name="theme-color" content="#af4f5d">
@@ -21,7 +21,9 @@
 html{scroll-behavior:smooth}
 body{font-family:Alexandria,system-ui,sans-serif;background:var(--blush);color:var(--ink);overflow-x:hidden;line-height:1.7;-webkit-tap-highlight-color:transparent}
 body.locked{overflow:hidden}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.prot{position:relative}.prot:after{content:"";position:absolute;inset:0;z-index:2}
+.wm:before{content:"ALMA · معاينة فقط";position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg);white-space:nowrap;font-size:clamp(14px,2.2vw,22px);font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(62,42,42,.35);pointer-events:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .script{font-family:"Pinyon Script",cursive;font-weight:400}
 .serif{font-family:"Playfair Display",serif}
@@ -168,9 +170,9 @@ section{position:relative;padding:110px 0}
 .gcard.old .frame{border-radius:18px;overflow:hidden;filter:saturate(.75);transition:filter .5s}
 .gcard.old .frame:hover{filter:none}
 .ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:18px;overflow:hidden;background:#fff}
-.ngrid button{aspect-ratio:3/4;overflow:hidden;position:relative}
+.ngrid>div{aspect-ratio:3/4;overflow:hidden;position:relative}
 .ngrid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.ngrid button:hover img{transform:scale(1.08)}
+.ngrid>div:hover img{transform:scale(1.08)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips span{font-size:13px;padding:6px 14px;border-radius:99px;background:#fff}
 .gcard.old .chips span{color:#7a6263}.gcard.new .chips span{color:var(--rose-d);font-weight:600}
@@ -179,7 +181,7 @@ section{position:relative;padding:110px 0}
 /* ---------- Gallery ---------- */
 #designs{background:linear-gradient(180deg,#fff,var(--pink) 140%)}
 .gal{columns:3 280px;column-gap:22px}
-.gal figure{break-inside:avoid;margin-bottom:22px;border-radius:24px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:0 20px 40px -24px rgba(142,58,71,.6);transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s}
+.gal figure{break-inside:avoid;margin-bottom:22px;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 20px 40px -24px rgba(142,58,71,.6);transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s}
 .gal figure:hover{box-shadow:0 34px 60px -24px rgba(142,58,71,.75)}
 .gal figcaption{position:absolute;inset:auto 0 0 0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(62,42,42,.75));color:#fff;font-size:14px;opacity:0;transform:translateY(10px);transition:.35s}
 .gal figure:hover figcaption{opacity:1;transform:none}
@@ -193,7 +195,8 @@ section{position:relative;padding:110px 0}
 .tabs button{padding:10px 26px;border-radius:99px;background:rgba(255,255,255,.08);color:#f3dcdd;font-weight:500;transition:.3s}
 .tabs button.on{background:var(--rose);color:#fff;box-shadow:0 10px 24px -10px var(--rose)}
 .carousel{position:relative;height:min(720px,120vw);display:flex;justify-content:center;align-items:center}
-.carousel .card{position:absolute;width:min(380px,62vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;transition:transform .8s cubic-bezier(.3,1.1,.4,1),opacity .6s,filter .6s;box-shadow:0 40px 80px -30px #000;cursor:pointer}
+.carousel .card.wm:before{z-index:4}
+.carousel .card{position:absolute;user-select:none;width:min(380px,62vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;transition:transform .8s cubic-bezier(.3,1.1,.4,1),opacity .6s,filter .6s;box-shadow:0 40px 80px -30px #000;cursor:pointer}
 .carousel .card img{width:100%;height:100%;object-fit:cover}
 .carousel .nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--rose-d);font-size:22px;z-index:20;box-shadow:0 10px 30px -10px #000;transition:transform .2s}
 .carousel .nav:hover{transform:translateY(-50%) scale(1.1)}
@@ -245,13 +248,6 @@ section{position:relative;padding:110px 0}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:80}
 
 /* ---------- Lightbox ---------- */
-#lb{position:fixed;inset:0;z-index:95;background:rgba(43,29,31,.9);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.4s}
-#lb.on{opacity:1;visibility:visible}
-#lb img{max-width:92vw;max-height:86vh;border-radius:18px;box-shadow:0 40px 80px -20px #000;transform:scale(.85);transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
-#lb.on img{transform:none}
-#lb .x,#lb .a{position:absolute;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--rose-d);font-size:22px;display:grid;place-items:center}
-#lb .x{top:20px;left:20px}#lb .p{right:20px;top:50%}#lb .n{left:20px;top:50%}
-#lb .cap{position:absolute;bottom:18px;color:#fff;font-size:14px;opacity:.85}
 
 /* ---------- Highlights ---------- */
 #highlights{background:linear-gradient(180deg,var(--blush),#fff 60%,var(--blush))}
@@ -453,7 +449,7 @@ section{position:relative;padding:110px 0}
     <div class="gcols">
       <div class="gcard old reveal">
         <div class="ttl"><h3>المنشورات القديمة</h3><span>قبل</span></div>
-        <div class="frame"><img src="img/old-grid.jpg" alt="المنشورات القديمة" data-zoom data-cap="المنشورات القديمة"></div>
+        <div class="frame prot"><img src="img/old-grid.jpg" alt="المنشورات القديمة"></div>
         <div class="chips"><span>ألوان متضاربة</span><span>خطوط مختلفة</span><span>بدون شعار</span><span>بدون معلومات حجز</span></div>
       </div>
       <div class="gcard new reveal">
@@ -471,7 +467,7 @@ section{position:relative;padding:110px 0}
     <div class="head reveal">
       <span class="kicker"><b>04</b> التصاميم</span>
       <h2 class="h2">تصاميم <em>ألما</em> الجديدة</h2>
-      <p class="lead">حركي الماوس فوق التصاميم وانقري على أي وحدة حتى تكبر.</p>
+      <p class="lead">حركي الماوس أو إصبعج فوق التصاميم وشوفيها تتحرك.</p>
     </div>
     <div class="gal" id="gal"></div>
   </div>
@@ -573,11 +569,9 @@ section{position:relative;padding:110px 0}
   </div>
 </section>
 
-<!-- Lightbox -->
-<div id="lb"><button class="x" aria-label="إغلاق">✕</button><button class="a p" aria-label="السابق">→</button><button class="a n" aria-label="التالي">←</button><img alt=""><span class="cap"></span></div>
 
 <!-- Story viewer -->
-<div id="sv"><div class="st"><img alt=""><div class="pr"></div><div class="hd"><img src="img/logo.png" alt=""><span></span></div><div class="cap2"></div><button class="zone zl" aria-label="السابق"></button><button class="zone zr" aria-label="التالي"></button><button class="x" aria-label="إغلاق">✕</button></div></div>
+<div id="sv"><div class="st wm"><img alt=""><div class="pr"></div><div class="hd"><img src="img/logo.png" alt=""><span></span></div><div class="cap2"></div><button class="zone zl" aria-label="السابق"></button><button class="zone zr" aria-label="التالي"></button><button class="x" aria-label="إغلاق">✕</button></div></div>
 
 <script>
 /* ============ Sound engine (Web Audio, no files) ============ */
@@ -685,28 +679,17 @@ const POSTS=[
   {src:'img/post-graduates.jpg',cap:'خريجات ألما'},
   {src:'img/post-laser.jpg',cap:'شنو حيصير إذا الزبونة ملتزمة بالتعليمات؟'}
 ];
-const ng=$('#ngrid');POSTS.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="${p.src}" alt="${p.cap}" loading="lazy">`;b.onclick=()=>openLB(POSTS,i);ng.appendChild(b)});
-const gal=$('#gal');POSTS.forEach((p,i)=>{const f=document.createElement('figure');f.className='reveal';f.innerHTML=`<img src="${p.src}" alt="${p.cap}" loading="lazy"><div class="shine"></div><figcaption>${p.cap}</figcaption>`;
-  f.onclick=()=>openLB(POSTS,i);
+$('#ngrid').innerHTML=POSTS.map(p=>`<div class="prot"><img src="${p.src}" alt="${p.cap}" loading="lazy"></div>`).join('');
+const gal=$('#gal');POSTS.forEach((p,i)=>{const f=document.createElement('figure');f.className='reveal prot wm';f.innerHTML=`<img src="${p.src}" alt="${p.cap}" loading="lazy"><div class="shine"></div><figcaption>${p.cap}</figcaption>`;
+  f.onclick=()=>play('pop');
   f.onmousemove=e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;f.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) scale(1.02)`;f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%')};
   f.onmouseleave=()=>f.style.transform='';
   gal.appendChild(f);io.observe(f)});
-$$('[data-zoom]').forEach(img=>{img.style.cursor='zoom-in';img.onclick=()=>openLB([{src:img.src,cap:img.dataset.cap}],0)});
-
-/* Lightbox */
-let LB=[],LI=0;const lb=$('#lb');
-function showLB(){$('#lb img').src=LB[LI].src;$('#lb .cap').textContent=LB[LI].cap||'';$$('#lb .a').forEach(a=>a.style.display=LB.length>1?'grid':'none')}
-function openLB(list,i){LB=list;LI=i;showLB();lb.classList.add('on');play('open')}
-function closeLB(){lb.classList.remove('on');play('close')}
-lb.onclick=e=>{if(e.target===lb)closeLB()};$('#lb .x').onclick=closeLB;
-$('#lb .p').onclick=()=>{LI=(LI-1+LB.length)%LB.length;showLB();play('click')};
-$('#lb .n').onclick=()=>{LI=(LI+1)%LB.length;showLB();play('click')};
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')$('#lb .n').click();if(e.key==='ArrowRight')$('#lb .p').click()});
 
 /* Mockups carousel */
 const MOCK={post:['img/mock-post-1.jpg','img/mock-post-2.jpg','img/mock-post-3.jpg'],story:['img/mock-story-1.jpg','img/mock-story-2.jpg'],reel:['img/mock-reel.jpg']};
 let CT='post',CI=0;const car=$('#car');
-function buildCar(){$$('#car .card').forEach(c=>c.remove());MOCK[CT].forEach((src,i)=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<img src="${src}" alt="">`;c.onclick=()=>{if(i===CI)openLB(MOCK[CT].map(s=>({src:s})),i);else{CI=i;layout();play('whoosh')}};car.appendChild(c)});CI=0;layout()}
+function buildCar(){$$('#car .card').forEach(c=>c.remove());MOCK[CT].forEach((src,i)=>{const c=document.createElement('div');c.className='card prot wm';c.innerHTML=`<img src="${src}" alt="">`;c.onclick=()=>{if(i!==CI){CI=i;layout();play('whoosh')}else play('pop')};car.appendChild(c)});CI=0;layout()}
 function layout(){const cs=$$('#car .card'),n=cs.length;cs.forEach((c,i)=>{let d=i-CI;if(n>2){if(d>n/2)d-=n;if(d<-n/2)d+=n}
   const ad=Math.abs(d);c.style.transform=`translateX(${-d*58}%) scale(${1-ad*.18}) rotateY(${d*-12}deg)`;c.style.zIndex=10-ad;c.style.opacity=ad>1?0:1;c.style.filter=ad?'brightness(.55)':'none'});
   $('#cdots').innerHTML=cs.map((_,i)=>`<i class="${i===CI?'on':''}"></i>`).join('');$$('#car .nav').forEach(b=>b.style.display=n>1?'block':'none')}
@@ -737,6 +720,12 @@ $('#sv .zr').onclick=()=>{if(SI<HL.length-1){SI++;showSV();play('click')}else cl
 $('#sv .zl').onclick=()=>{if(SI>0){SI--;showSV();play('click')}};
 $('#sv .x').onclick=closeSV;sv.onclick=e=>{if(e.target===sv)closeSV()};
 addEventListener('keydown',e=>{if(!sv.classList.contains('on'))return;if(e.key==='Escape')closeSV();if(e.key==='ArrowRight')$('#sv .zr').click();if(e.key==='ArrowLeft')$('#sv .zl').click()});
+
+/* Protect images: no right-click save, no drag, no pinch zoom */
+document.addEventListener('contextmenu',e=>{if(e.target.closest('img,.prot,.ba,.st,.card'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','S','u','U'].includes(e.key))e.preventDefault()});
 
 /* Swatches */
 const COLORS=[['الوردي الأساسي','#AF4F5D','#fff'],['الوردي الغامق','#8E3A47','#fff'],['الوردي الناعم','#F0D2D4','#3e2a2a'],['البلاش','#F6ECEC','#3e2a2a'],['الموف','#B2908E','#fff'],['الكاكاو','#3E2A2A','#fff']];
