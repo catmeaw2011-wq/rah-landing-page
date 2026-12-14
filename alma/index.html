@@ -252,6 +252,56 @@ section{position:relative;padding:110px 0}
 #lb .x,#lb .a{position:absolute;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--rose-d);font-size:22px;display:grid;place-items:center}
 #lb .x{top:20px;left:20px}#lb .p{right:20px;top:50%}#lb .n{left:20px;top:50%}
 #lb .cap{position:absolute;bottom:18px;color:#fff;font-size:14px;opacity:.85}
+
+/* ---------- Highlights ---------- */
+#highlights{background:linear-gradient(180deg,var(--blush),#fff 60%,var(--blush))}
+.hl-stage{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.igp{width:min(360px,88vw);aspect-ratio:9/18.5;border-radius:44px;border:10px solid var(--cocoa);background:#fff;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;margin-inline:auto;direction:ltr}
+.igp .bar{display:flex;justify-content:space-between;padding:14px 22px 6px;font-size:12px;font-weight:600;font-family:system-ui,sans-serif}
+.igp .top{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 10px;font-family:system-ui,sans-serif;font-weight:700;font-size:16px}
+.igp .prof{display:flex;align-items:center;gap:16px;padding:0 16px}
+.igp .prof img{width:74px;height:74px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f9b56b,#e1306c,#b03fd1)}
+.igp .nums{flex:1;display:flex;justify-content:space-around;text-align:center;font-family:system-ui,sans-serif;font-size:11px;color:#555}
+.igp .nums b{display:block;font-size:15px;color:#111}
+.igp .bio2{padding:8px 16px 0;font-size:11px;line-height:1.55;direction:rtl;text-align:right;font-family:system-ui,sans-serif}
+.igp .bio2 b{display:block;direction:ltr;text-align:left;font-size:12px}
+.igp .acts{display:flex;gap:6px;padding:10px 16px}
+.igp .acts span{flex:1;background:#efefef;border-radius:8px;text-align:center;font-size:11px;font-weight:600;padding:6px 0;font-family:system-ui,sans-serif}
+.igp .row{display:flex;gap:12px;overflow-x:auto;padding:6px 16px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.igp .row::-webkit-scrollbar{display:none}
+.igp .row button{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-family:system-ui,sans-serif;scroll-snap-align:start;color:#222}
+.igp .row img{width:62px;height:62px;border-radius:50%;border:1px solid #ddd;padding:2px;background:#fff;transition:transform .3s}
+.igp .row button:active img{transform:scale(.9)}
+.igp .tabs2{display:flex;justify-content:space-around;border-top:1px solid #eee;padding:8px 0;font-size:14px;color:#333}
+.igp .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;flex:1;overflow:hidden}
+.igp .g3 img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 14px}
+.cov{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--cocoa)}
+.cov .ring{width:100%;max-width:112px;aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,var(--rose),var(--gold),var(--rose-l),var(--rose));transition:transform .4s cubic-bezier(.3,1.6,.4,1),box-shadow .3s;box-shadow:0 14px 30px -18px var(--rose-d)}
+.cov .ring img{width:100%;height:100%;border-radius:50%;border:4px solid #fff;object-fit:cover}
+.cov:hover .ring{transform:translateY(-6px) rotate(-4deg) scale(1.05)}
+.cov small{font-size:11px;color:#8a7172;margin-top:-6px}
+.hl-note{margin-top:26px;text-align:center;font-size:14px;color:#8a7172}
+@media(max-width:980px){.hl-stage{grid-template-columns:1fr}.covers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.covers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* story viewer */
+#sv{position:fixed;inset:0;z-index:96;background:rgba(30,18,20,.92);backdrop-filter:blur(12px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.35s}
+#sv.on{opacity:1;visibility:visible}
+#sv .st{position:relative;height:min(88vh,170vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#ebd6d9;transform:scale(.9);transition:transform .45s cubic-bezier(.3,1.4,.4,1);direction:ltr}
+#sv.on .st{transform:none}
+#sv .st>img{width:100%;height:100%;object-fit:cover}
+#sv .pr{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:3px}
+#sv .pr i{flex:1;height:3px;border-radius:2px;background:rgba(62,42,42,.2);overflow:hidden}
+#sv .pr i b{display:block;height:100%;width:0;background:var(--cocoa)}
+#sv .pr i.done b{width:100%}
+#sv .pr i.cur b{animation:prog 4s linear forwards}
+@keyframes prog{to{width:100%}}
+#sv .hd{position:absolute;top:22px;left:12px;display:flex;align-items:center;gap:8px;font:600 13px system-ui,sans-serif;color:var(--cocoa)}
+#sv .hd img{width:32px;height:32px;border-radius:50%}
+#sv .zone{position:absolute;top:0;bottom:0;width:40%}
+#sv .zl{left:0}#sv .zr{right:0}
+#sv .x{position:absolute;top:18px;right:14px;font-size:22px;color:var(--cocoa);width:40px;height:40px}
+#sv .cap2{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-family:"Pinyon Script",cursive;font-size:44px;color:var(--rose-d)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -376,8 +426,8 @@ section{position:relative;padding:110px 0}
           <p style="margin-top:14px">ألوان قوية ومكررة، وأسماء مختلطة.</p></div>
           <div class="tap">↻ انقري للقلب</div></div>
         <div class="face back"><span class="tg">بعد</span><h4>الهايلايت</h4>
-          <div class="body"><div class="hl"><span><i>✿</i>hairstyle</span><span><i>✋</i>Nails</span><span><i>♡</i>Bride</span><span><i>◐</i>Makeup</span><span><i>☺</i>Skin care</span></div>
-          <p style="margin-top:14px">أيقونات خطية ناعمة بخلفية وردية موحدة.</p></div>
+          <div class="body"><div class="hl"><span><i style="background:url(img/hl/01.jpg) center/cover"></i>hairstyle</span><span><i style="background:url(img/hl/02.jpg) center/cover"></i>Nails</span><span><i style="background:url(img/hl/04.jpg) center/cover"></i>Bride</span><span><i style="background:url(img/hl/03.jpg) center/cover"></i>Makeup</span><span><i style="background:url(img/hl/05.jpg) center/cover"></i>Skin care</span></div>
+          <p style="margin-top:14px">أغلفة مرسومة بخط ناعم على خلفية وردية موحدة — و15 غلاف لكل الخدمات.</p></div>
           <div class="tap">✦ متناسقة مع الهوية</div></div>
       </div></div>
       <div class="flip reveal"><div class="in">
@@ -448,11 +498,38 @@ section{position:relative;padding:110px 0}
   </div>
 </section>
 
+<!-- Highlights -->
+<section id="highlights" data-name="الهايلايت">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker"><b>06</b> أغلفة الهايلايت</span>
+      <h2 class="h2">هايلايت <em>يحچي عن كل خدمة</em></h2>
+      <p class="lead">15 غلاف بخط رسم ناعم على وردي ألما. اسحبي الهايلايت داخل الموبايل، أو انقري على أي غلاف حتى ينفتح كأنه ستوري.</p>
+    </div>
+    <div class="hl-stage">
+      <div class="igp reveal">
+        <div class="bar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+        <div class="top"><span>‹ alma_beauty_iq</span><span>⋯</span></div>
+        <div class="prof"><img src="img/logo.png" alt=""><div class="nums"><div><b>1633</b>posts</div><div><b>67.6K</b>followers</div><div><b>5</b>following</div></div></div>
+        <div class="bio2"><b>Alma Beauty Group</b>ALMA BEAUTY | مجموعة ألما<br>جمالكِ يبدأ من العناية المتكاملة</div>
+        <div class="acts"><span>Following</span><span>Message</span><span>Contact</span></div>
+        <div class="row" id="hlRow"></div>
+        <div class="tabs2"><span>▦</span><span>▶</span><span>☺</span></div>
+        <div class="g3" id="hlGrid"></div>
+      </div>
+      <div>
+        <div class="covers" id="covers"></div>
+        <p class="hl-note">✦ كل الأغلفة بنفس الخلفية والسماكة — حتى يطلع صف الهايلايت كقطعة وحدة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Identity -->
 <section id="identity" data-name="الهوية">
   <div class="wrap">
     <div class="head reveal">
-      <span class="kicker"><b>06</b> عناصر الهوية</span>
+      <span class="kicker"><b>07</b> عناصر الهوية</span>
       <h2 class="h2">ألوان تعزف <em>نغمة ألما</em></h2>
       <p class="lead">انقري على الألوان — كل لون إله نغمة، وينسخ كوده تلقائياً.</p>
     </div>
@@ -498,6 +575,9 @@ section{position:relative;padding:110px 0}
 
 <!-- Lightbox -->
 <div id="lb"><button class="x" aria-label="إغلاق">✕</button><button class="a p" aria-label="السابق">→</button><button class="a n" aria-label="التالي">←</button><img alt=""><span class="cap"></span></div>
+
+<!-- Story viewer -->
+<div id="sv"><div class="st"><img alt=""><div class="pr"></div><div class="hd"><img src="img/logo.png" alt=""><span></span></div><div class="cap2"></div><button class="zone zl" aria-label="السابق"></button><button class="zone zr" aria-label="التالي"></button><button class="x" aria-label="إغلاق">✕</button></div></div>
 
 <script>
 /* ============ Sound engine (Web Audio, no files) ============ */
@@ -636,6 +716,27 @@ $$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.cla
 let sx=null;car.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 car.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)(dx<0?$('#car .prev'):$('#car .next')).click();sx=null});
 buildCar();
+
+
+/* Highlights */
+const HL=[['hairstyle','تسريحات'],['Nails','أظافر'],['Makeup','مكياج'],['Bride','عرائس'],['Skin care','بشرة'],['Pedicure','بديكير'],['Hair color','صبغ'],['Massage','مساج'],['Laser','ليزر'],['Blow dry','سشوار'],['Dental','أسنان'],['Products','منتجات'],['Filler','فيلر'],['Lashes','رموش'],['Nail art','ألوان الأظافر']];
+const num=i=>String(i+1).padStart(2,'0');
+$('#hlRow').innerHTML=HL.map(([e],i)=>`<button data-h="${i}"><img src="img/hl/${num(i)}.jpg" alt="">${e}</button>`).join('');
+$('#covers').innerHTML=HL.map(([e,a],i)=>`<button class="cov reveal" data-h="${i}"><span class="ring"><img src="img/hl/${num(i)}.jpg" alt="${e}" loading="lazy"></span>${e}<small>${a}</small></button>`).join('');
+$('#hlGrid').innerHTML=POSTS.map(p=>`<img src="${p.src}" alt="">`).join('');
+$$('#covers .cov').forEach(c=>io.observe(c));
+$$('[data-h]').forEach(b=>{b.onclick=()=>openSV(+b.dataset.h);b.onmouseenter=()=>{if(b.classList.contains('cov'))play('tick')}});
+const sv=$('#sv');let SI=0,ST=null;
+$('#sv .pr').innerHTML=HL.map(()=>'<i><b></b></i>').join('');
+function showSV(){const [e]=HL[SI];$('#sv .st>img').src=`img/hl/${num(SI)}-full.jpg`;$('#sv .hd span').textContent=e;$('#sv .cap2').textContent=e;
+  $$('#sv .pr i').forEach((x,k)=>{x.className=k<SI?'done':'';});const cur=$$('#sv .pr i')[SI];void cur.offsetWidth;cur.className='cur';
+  clearTimeout(ST);ST=setTimeout(()=>{if(SI<HL.length-1){SI++;showSV();play('tick')}else closeSV()},4000)}
+function openSV(i){S.init();SI=i;sv.classList.add('on');showSV();play('open')}
+function closeSV(){clearTimeout(ST);sv.classList.remove('on');play('close')}
+$('#sv .zr').onclick=()=>{if(SI<HL.length-1){SI++;showSV();play('click')}else closeSV()};
+$('#sv .zl').onclick=()=>{if(SI>0){SI--;showSV();play('click')}};
+$('#sv .x').onclick=closeSV;sv.onclick=e=>{if(e.target===sv)closeSV()};
+addEventListener('keydown',e=>{if(!sv.classList.contains('on'))return;if(e.key==='Escape')closeSV();if(e.key==='ArrowRight')$('#sv .zr').click();if(e.key==='ArrowLeft')$('#sv .zl').click()});
 
 /* Swatches */
 const COLORS=[['الوردي الأساسي','#AF4F5D','#fff'],['الوردي الغامق','#8E3A47','#fff'],['الوردي الناعم','#F0D2D4','#3e2a2a'],['البلاش','#F6ECEC','#3e2a2a'],['الموف','#B2908E','#fff'],['الكاكاو','#3E2A2A','#fff']];
